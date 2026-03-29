@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My E.H.T 💝</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Envelope */
+#envelope {
+    width: 300px;
+    height: 200px;
+    background: #c62828;
+    margin: 120px auto;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+}
+
+#envelope::before {
+    content: "";
+    position: absolute;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #b71c1c;
+}
+
+#click {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    color: white;
+    font-size: 22px;
+}
+
+/* Pages */
+.page {
+    display: none;
+    margin-top: 80px;
+    color: #333;
+}
+
+/* Letter box */
+.box {
+    background: white;
+    width: 80%;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* Buttons */
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #e53935;
+    color: white;
+}
+
+#noBtn {
+    background: gray;
+    position: absolute;
+}
+
+.confetti {
+    position: fixed;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+}
+
+#message {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px 30px;
+    border-radius: 20px;
+    font-size: 26px;
+    color: #e53935;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    display: none;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(720deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope">
+    <div id="click">💌 Click me E.H.T 💌</div>
+</div>
+
+<!-- Fake sad page -->
+<div id="sadPage" class="page">
+    <div class="box">
+        <h2>Alooo  Sweetheart ...</h2>
+        <p>
+            I don’t even know how to say this...  
+            This might be the hardest thing I’ve had to tell you.
+        </p>
+        <p>
+            These past months with you have meant everything to me,  
+            and that’s exactly why this hurts so much...
+        </p>
+        <p>
+            I think... I’m falling way too deep for you.
+        </p>
+        <button onclick="nextPage()">Continue...</button>
+    </div>
+</div>
+
+<!-- Love reveal -->
+<div id="lovePage" class="page">
+    <div class="box">
+        <h2>Got youuu😌💘</h2>
+        <p>
+            Did you really think I was about to say something bad,Sweetie💝?  
+            Never.
+        </p>
+        <p>
+            I just wanted you to know how much you mean to me.  
+            You make my days brighter, my heart softer, and my life better.
+        </p>
+        <p>
+            So let me ask you something...
+        </p>
+
+        <h2>Will you be mine forever? 💍</h2>
+
+        <button id="yesBtn" onclick="celebrate()">YES 💝</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    document.getElementById("envelope").addEventListener("click", function() {
+        document.getElementById("envelope").style.display = "none";
+        document.getElementById("sadPage").style.display = "block";
+    });
+
+    document.querySelector("#sadPage button").addEventListener("click", function() {
+        document.getElementById("sadPage").style.display = "none";
+        document.getElementById("lovePage").style.display = "block";
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", function() {
+        for (let i = 0; i < 50; i++) {
+            let heart = document.createElement("div");
+            heart.className = "confetti";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        let msg = document.getElementById("message");
+        msg.style.display = "block";
+        msg.innerHTML = "I knew it 😌💘<br>You're stuck with me forever !!!😘";
+
+        setTimeout(() => {
+            msg.style.display = "none";
+        }, 4000);
+    });
+
+    document.getElementById("noBtn").addEventListener("mouseover", function() {
+        let btn = document.getElementById("noBtn");
+        btn.style.top = Math.random() * 80 + "vh";
+        btn.style.left = Math.random() * 80 + "vw";
+    });
+
+});
+
+/* Floating hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💝";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+<div id="message"></div>
+
+</body>
+</html>
